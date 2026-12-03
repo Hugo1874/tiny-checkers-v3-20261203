@@ -57,9 +57,9 @@ def ev(b):
  s=0;n=0
  for i,p in enumerate(b):
   if p==1:s+=100+MB[i];n+=1
-  elif p==2:s+=300+KB[i];n+=1
+  elif p==2:s+=325+KB[i];n+=1
   elif p==3:s-=100+MB[31-i];n+=1
-  elif p:s-=300+KB[31-i];n+=1
+  elif p:s-=325+KB[31-i];n+=1
  if n<20:
   t=20-n;s+=s*t//24 if s>=0 else-((-s)*t//24)
  return s

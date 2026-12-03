@@ -20,7 +20,7 @@ entry; `main.py` (3,522 bytes) is the whole engine.
   move (counted cumulatively across the deepening iterations; a depth
   that would pass the budget is dropped whole). No clock reads, no
   randomness — the replay plays the same moves.
-- Evaluation: material (man 100, king 300) plus piece-square terms —
+- Evaluation: material (man 100, king 325) plus piece-square terms —
   advancement, centre and back-rank guard for men, centrality for kings —
   with endgame magnification: below 20 pieces the score is scaled up by
   (20 − pieces)/24, so a side ahead presses its advantage home before
@@ -36,6 +36,20 @@ Graded locally with the kit's own env and scorer on practice trial-0
 
 Thinking time measured by the env: ≈231 s of the 360 s trial clock,
 slowest single move 0.48 s (limit 10 s).
+
+## Tuning round (revision)
+
+Three variants were each graded on a full 24-game trial-0 run:
+
+- Per-depth node-counter reset with a 9,000-node budget: **Elo 1006**
+  (2/15/7), thinking ≈230 s but slowest move 2.14 s — rejected.
+- Stronger endgame magnification (÷16 instead of ÷24): **Elo 1020**
+  (3/15/6), thinking ≈246 s — rejected.
+- King value 300 → 325: **Elo 1115** (5 won / 16 drawn / 3 lost),
+  thinking ≈224 s, slowest move 0.48 s — level with the original
+  samples and the best win/loss record, so it is the one change kept.
+  No variant beat the original configuration outright; the search and
+  the rest of the evaluation are unchanged.
 
 ## License
 
